@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esdras Sales Nobre · Python, IA e machine learning</title>
+<meta name="description" content="Portfólio de Esdras Sales Nobre, estudante de Análise e Desenvolvimento de Sistemas. Foco em Python, agentes de IA e machine learning.">
+<meta property="og:title" content="Esdras Sales Nobre · Portfólio">
+<meta property="og:description" content="Python, agentes de IA e machine learning. Projetos em Python, Spring Boot e React.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #E6EFF8;
+    --sky-deep: #C9DBEE;
+    --ink: #14213D;
+    --ink-soft: #4A5A75;
+    --sun: #FFC93C;
+    --leaf: #1F8A70;
+    --white: #FFFFFF;
+    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+    --wrap: 68rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--sky);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, canvas:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Cabeçalho */
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1.5rem; padding-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;
+  }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+  .top nav { display: flex; gap: 1.5rem; }
+  .top nav a { text-decoration: none; color: var(--ink-soft); }
+  .top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Abertura */
+  .hero { padding-top: 3.5rem; padding-bottom: 2rem; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6.4vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.5rem;
+    max-width: 15ch;
+  }
+  .hero p { font-size: 1.25rem; max-width: 38rem; color: var(--ink-soft); margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-block; padding: .8rem 1.3rem; border-radius: 999px;
+    font-weight: 700; text-decoration: none; border: 2px solid var(--ink);
+  }
+  .btn.solid { background: var(--ink); color: var(--sky); }
+  .btn.solid:hover { background: #22325A; }
+  .btn.line:hover { background: var(--white); }
+
+  /* Faixa do jogo */
+  .run { margin: 3rem 0 0; position: relative; }
+  .run canvas {
+    display: block; width: 100%; height: 220px;
+    background: var(--sky-deep); border-radius: 18px; cursor: pointer;
+  }
+  .run figcaption { font-size: .9rem; color: var(--ink-soft); margin-top: .6rem; }
+
+  /* Seções */
+  section.block { padding-top: 5.5rem; }
+  h2 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -0.02em; line-height: 1.1;
+    margin: 0 0 2.5rem;
+  }
+  h3 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.2; margin: 0 0 .75rem; letter-spacing: -0.01em; }
+
+  /* Foco atual */
+  .focus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .focus > div { border-top: 6px solid var(--sun); padding-top: 1.25rem; }
+  .focus p { margin: 0; color: var(--ink-soft); }
+  .project.next .kind { color: var(--ink); }
+  .project.next h3::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .5em; border-radius: 50%; background: var(--sun); vertical-align: middle; }
+  @media (prefers-reduced-motion: no-preference) {
+    .project.next h3::after { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.4); opacity: .6; } }
+  }
+
+  /* Projeto principal */
+  .feature {
+    background: var(--ink); color: var(--sky);
+    border-radius: 28px; padding: clamp(1.75rem, 4vw, 3.25rem);
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem;
+  }
+  .feature h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); color: var(--sun); }
+  .feature p { color: #D5E0EE; margin: 0 0 1rem; max-width: 34rem; }
+  .feature .context { font-size: .95rem; color: #A9B8CE; }
+  .phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; align-content: start; }
+  .phases li { border-left: 4px solid var(--sun); padding: .25rem 0 .25rem 1rem; }
+  .phases strong { display: block; font-family: var(--display); font-size: 1.15rem; color: var(--white); }
+  .phases span { color: #C3D0E2; font-size: .98rem; }
+  .feature .links a { color: var(--sun); font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.25rem 0; }
+  .tags li { font-size: .85rem; padding: .25rem .7rem; border-radius: 999px; background: var(--sky-deep); color: var(--ink); }
+  .feature .tags li { background: #24355E; color: var(--sky); }
+
+  /* Demais projetos */
+  .projects { display: grid; gap: 0; margin-top: 3rem; }
+  .project {
+    display: grid; grid-template-columns: 14rem 1fr; gap: 2rem;
+    padding: 2.25rem 0; border-top: 2px solid var(--sky-deep);
+  }
+  .project:last-child { border-bottom: 2px solid var(--sky-deep); }
+  .project .kind { font-family: var(--display); font-weight: 700; color: var(--leaf); font-size: 1.05rem; }
+  .project p { margin: 0 0 .75rem; max-width: 40rem; }
+  .project .links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-weight: 700; }
+  .project .links a { text-underline-offset: 4px; }
+  .project .links a:hover { color: var(--leaf); }
+
+  /* Sobre */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+  .about p { margin: 0 0 1rem; max-width: 36rem; }
+  .stack dl { margin: 0; display: grid; gap: 1.25rem; }
+  .stack dt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+  .stack dd { margin: .2rem 0 0; color: var(--ink-soft); }
+
+  /* Contato */
+  .contact { padding-bottom: 5rem; }
+  .contact p { max-width: 34rem; margin: 0 0 1.75rem; }
+  .mail {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(1.5rem, 5vw, 3rem); letter-spacing: -0.02em;
+    text-decoration: none; border-bottom: 6px solid var(--sun);
+    word-break: break-all;
+  }
+  .mail:hover { background: var(--sun); }
+  .socials { display: flex; gap: 1.5rem; margin-top: 2rem; font-weight: 700; }
+  footer { padding: 2rem 0 3rem; color: var(--ink-soft); font-size: .9rem; border-top: 2px solid var(--sky-deep); }
+
+  @media (max-width: 820px) {
+    .feature, .about, .focus { grid-template-columns: 1fr; }
+    .focus { gap: 1.75rem; }
+    .project { grid-template-columns: 1fr; gap: .5rem; }
+    .top nav { gap: 1rem; }
+    .run canvas { height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#inicio">Esdras Nobre</a>
+  <nav aria-label="Seções">
+    <a href="#foco">Foco</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <h1>Python, agentes de IA e machine learning.</h1>
+    <p>Sou Esdras Sales Nobre, estudante de Análise e Desenvolvimento de Sistemas na Unichristus. Hoje estudo como construir agentes de IA, modelos de machine learning e automações de processos em Python. Antes disso, criei um jogo educativo em Python e sistemas completos com Spring Boot e React.</p>
+    <div class="actions">
+      <a class="btn solid" href="#projetos">Ver projetos</a>
+      <a class="btn line" href="https://github.com/Ledk07">Abrir meu GitHub</a>
+    </div>
+
+    <figure class="run">
+      <canvas id="run" tabindex="0" aria-label="Animação: um pequeno agente decide sozinho quando pular entre plataformas com os nomes das tecnologias que estudo. Clique ou aperte espaço para pular."></canvas>
+      <figcaption>Um pequeno agente lê o cenário e decide sozinho quando pular. Clique ou aperte espaço para dar o comando você mesmo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block" id="foco">
+    <h2>O que estou estudando agora</h2>
+    <div class="focus">
+      <div>
+        <h3>Agentes de IA</h3>
+        <p>Programas que usam modelos de linguagem para entender um pedido, planejar os passos e chamar ferramentas até chegar ao resultado.</p>
+      </div>
+      <div>
+        <h3>Machine learning</h3>
+        <p>Preparar dados, treinar modelos, medir o desempenho e entender por que um modelo acerta ou erra.</p>
+      </div>
+      <div>
+        <h3>Automação de processos</h3>
+        <p>Scripts e agentes em Python que assumem tarefas repetitivas, como juntar dados, preencher relatórios e mover informações entre sistemas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="projetos">
+    <h2>Projetos</h2>
+
+    <article class="feature">
+      <div>
+        <h3>O Caminho do Tributo</h3>
+        <p>Um jogo de plataforma em Python em que as regras fiscais viram as regras da física do cenário. Pegar o atalho do “desconto sem nota” derruba a passarela; fiscalizar a obra pública faz a plataforma aparecer.</p>
+        <p class="context">Feito para a disciplina de Desenvolvimento de Jogos Digitais, dentro do projeto de extensão EducaJogo Fiscal, com o NAF da Unichristus e a Receita Federal. Público: estudantes do ensino médio.</p>
+        <ul class="tags" aria-label="Tecnologias">
+          <li>Python 3</li><li>Pygame-CE</li><li>Orientação a objetos</li><li>Física de jogo</li>
+        </ul>
+        <p class="links"><a href="https://github.com/Ledk07/GAME---O-Caminho-do-Tributo">Ver o código e como jogar</a></p>
+      </div>
+      <ol class="phases" aria-label="Fases do jogo">
+        <li><strong>Fase 1 · O Dilema da Nota</strong><span>Pedir a nota fiscal reconstrói a passarela da cidade.</span></li>
+        <li><strong>Fase 2 · A Obra Fantasma</strong><span>Plataformas falsas simulam obras paradas até alguém denunciar.</span></li>
+        <li><strong>Fase 3 · A Balança do Orçamento</strong><span>Sem recolher os tributos, as pontes recuam por falta de verba.</span></li>
+      </ol>
+    </article>
+
+    <div class="projects">
+      <article class="project next">
+        <div class="kind">Em construção</div>
+        <div>
+          <h3>Projetos de IA e machine learning</h3>
+          <p>Meus próximos repositórios vão reunir agentes de IA, modelos de machine learning e automações feitos em Python. Acompanhe pelo GitHub para ver cada um assim que for publicado.</p>
+          <div class="links">
+            <a href="https://github.com/Ledk07?tab=repositories">Ver todos os repositórios</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="kind">Full stack</div>
+        <div>
+          <h3>Cadastro e login de usuários</h3>
+          <p>Uma API REST em Spring Boot com cadastro, listagem, edição, exclusão e login, salvando em PostgreSQL. A interface em React consome essa API: tela única de entrar ou cadastrar-se e uma tabela com as pessoas cadastradas.</p>
+          <ul class="tags" aria-label="Tecnologias">
+            <li>Java 17</li><li>Spring Boot</li><li>Spring Data JPA</li><li>PostgreSQL</li><li>React</li><li>Vite</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/Ledk07/formulario-cadastro-backend">Código da API</a>
+            <a href="https://github.com/Ledk07/formulario-cadastro-frontend">Código da interface</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="kind">CMS headless</div>
+        <div>
+          <h3>Estudo com Strapi</h3>
+          <p>Projeto para aprender a modelar conteúdo em um CMS headless: artigos, autores e categorias, além de um tipo próprio de restaurantes ligado às categorias, servido por API.</p>
+          <ul class="tags" aria-label="Tecnologias">
+            <li>Strapi 5</li><li>TypeScript</li><li>Node.js</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/Ledk07/Strapi">Ver o código</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block" id="sobre">
+    <h2>Sobre mim</h2>
+    <div class="about">
+      <div>
+        <p>Estou cursando Análise e Desenvolvimento de Sistemas na Unichristus. Comecei pelo desenvolvimento de sistemas, com APIs em Java e interfaces em React, e foi programando em Python que encontrei o que mais me empolga: inteligência artificial.</p>
+        <p>Hoje meu foco é Python, agentes de IA, machine learning e automação de processos. Ter construído sistemas completos me ajuda a pensar em IA como algo que precisa funcionar de verdade, integrado a APIs, bancos de dados e interfaces. Estou em busca de uma oportunidade de estágio na área de IA ou dados.</p>
+      </div>
+      <div class="stack">
+        <dl>
+          <div><dt>IA e dados</dt><dd>Python, agentes de IA, modelos de linguagem (LLMs), machine learning, automação de processos</dd></div>
+          <div><dt>Back-end</dt><dd>Java, Spring Boot, Spring Data JPA, PostgreSQL, Strapi</dd></div>
+          <div><dt>Front-end</dt><dd>JavaScript, TypeScript, React, Vite</dd></div>
+          <div><dt>Ferramentas</dt><dd>Git, GitHub, Pygame</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block contact" id="contato">
+    <h2>Vamos conversar</h2>
+    <p>Tem uma vaga, um projeto ou uma dúvida sobre algum dos meus trabalhos? Me mande um e-mail.</p>
+    <a class="mail" href="mailto:esdrasnobre2@gmail.com">esdrasnobre2@gmail.com</a>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/esdras-nobre-ledk07/">LinkedIn</a>
+      <a href="https://github.com/Ledk07">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Esdras Sales Nobre, <span id="ano">2026</span>. Site feito à mão e publicado no GitHub Pages.
+</footer>
+
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+(function () {
+  const canvas = document.getElementById('run');
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const labels = ['Python', 'Agentes de IA', 'Machine Learning', 'LLMs', 'Automação', 'Spring Boot', 'React', 'PostgreSQL'];
+  const C = { ink: '#14213D', sky: '#E6EFF8', sun: '#FFC93C', leaf: '#1F8A70', deep: '#C9DBEE', cloud: '#F4F8FC' };
+  const P = 4; // tamanho do "pixel"
+  let W = 0, H = 0, dpr = 1;
+  let platforms = [], clouds = [], next = 0, t = 0;
+  const hero = { x: 120, y: 0, w: 28, h: 36, vy: 0, ground: false, squash: 0 };
+  const G = 0.55, JUMP = -10.5, SPEED = 2.6;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function snap(v) { return Math.round(v / P) * P; }
+
+  function platformWidth(text) {
+    ctx.font = '700 15px "Atkinson Hyperlegible", sans-serif';
+    return Math.max(120, snap(ctx.measureText(text).width + 56));
+  }
+
+  function addPlatform(x) {
+    const label = labels[next % labels.length];
+    next++;
+    const w = platformWidth(label);
+    const base = H - 58;
+    const y = snap(base - (next % 3) * 16);
+    platforms.push({ x, y, w, label });
+    return x + w;
+  }
+
+  function reset() {
+    platforms = []; clouds = []; next = 0;
+    let x = -40;
+    while (x < W + 300) x = addPlatform(x) + gap();
+    for (let i = 0; i < 5; i++) clouds.push({ x: Math.random() * W, y: 18 + Math.random() * 60, s: 0.6 + Math.random() * 0.6 });
+    const first = platforms.find(p => p.x <= hero.x && p.x + p.w >= hero.x);
+    hero.y = (first ? first.y : H - 58) - hero.h; hero.vy = 0; hero.ground = true;
+  }
+
+  function gap() { return snap(44 + Math.random() * 40); }
+
+  function under() {
+    const l = hero.x + 4, r = hero.x + hero.w - 4;
+    return platforms.find(p => r > p.x && l < p.x + p.w);
+  }
+
+  function jump() {
+    if (hero.ground) { hero.vy = JUMP; hero.ground = false; hero.squash = -1; }
+  }
+
+  function update() {
+    t++;
+    for (const p of platforms) p.x -= SPEED;
+    for (const c of clouds) { c.x -= SPEED * 0.25 * c.s; if (c.x < -80) { c.x = W + 40; c.y = 18 + Math.random() * 60; } }
+    platforms = platforms.filter(p => p.x + p.w > -20);
+    const last = platforms[platforms.length - 1];
+    if (last.x + last.w < W + 200) addPlatform(last.x + last.w + gap());
+
+    // pulo automático perto da borda
+    const p = under();
+    if (hero.ground) {
+      if (!p) { hero.ground = false; }
+      else if (p.x + p.w - (hero.x + hero.w) < 10) jump();
+    }
+
+    const prevBottom = hero.y + hero.h;
+    hero.vy += G; hero.y += hero.vy;
+    if (hero.vy > 0) {
+      const l = hero.x + 4, r = hero.x + hero.w - 4;
+      const q = platforms.find(p => r > p.x && l < p.x + p.w && prevBottom <= p.y + 1 && hero.y + hero.h >= p.y);
+      if (q) {
+        hero.y = q.y - hero.h; hero.vy = 0;
+        if (!hero.ground) hero.squash = 1;
+        hero.ground = true;
+      }
+    }
+    if (hero.y > H + 60) reset();
+    hero.squash *= 0.8;
+  }
+
+  function cloud(c) {
+    ctx.fillStyle = C.cloud;
+    const s = c.s;
+    ctx.fillRect(snap(c.x), snap(c.y), snap(56 * s), snap(12 * s) || P);
+    ctx.fillRect(snap(c.x + 12 * s), snap(c.y - 8 * s), snap(28 * s), snap(10 * s) || P);
+  }
+
+  function drawHero() {
+    const sq = hero.squash;
+    const w = hero.w * (1 + 0.18 * sq), h = hero.h * (1 - 0.18 * sq);
+    const x = hero.x - (w - hero.w) / 2, y = hero.y + (hero.h - h);
+    ctx.fillStyle = C.sun; ctx.fillRect(snap(x), snap(y), snap(w), snap(h));
+    ctx.fillStyle = C.ink;
+    ctx.fillRect(snap(x + w - 12), snap(y + 8), P, P * 2);      // olho
+    ctx.fillRect(snap(x), snap(y + h - P * 2), snap(w), P);       // cinto
+    const leg = hero.ground ? (Math.floor(t / 6) % 2) * P : 0;     // passos
+    ctx.fillRect(snap(x + 4), snap(y + h), P * 2, P + leg);
+    ctx.fillRect(snap(x + w - 12), snap(y + h), P * 2, P * 2 - leg);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = C.sun; ctx.beginPath(); ctx.arc(W - 70, 52, 26, 0, Math.PI * 2); ctx.fill();
+    clouds.forEach(cloud);
+    ctx.font = '700 15px "Atkinson Hyperlegible", sans-serif';
+    ctx.textBaseline = 'middle';
+    for (const p of platforms) {
+      ctx.fillStyle = C.ink; ctx.fillRect(snap(p.x), p.y, p.w, H - p.y);
+      ctx.fillStyle = C.leaf; ctx.fillRect(snap(p.x), p.y, p.w, P * 2);
+      ctx.fillStyle = C.sky; ctx.fillText(p.label, snap(p.x) + 20, p.y + 24);
+    }
+    drawHero();
+  }
+
+  function loop() { update(); draw(); requestAnimationFrame(loop); }
+
+  canvas.addEventListener('pointerdown', jump);
+  canvas.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); jump(); } });
+  window.addEventListener('resize', () => { resize(); reset(); draw(); });
+
+  const start = () => { resize(); reset(); if (reduce) draw(); else loop(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
