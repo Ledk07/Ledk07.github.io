@@ -158,7 +158,7 @@
     .focus { gap: 1.75rem; }
     .project { grid-template-columns: 1fr; gap: .5rem; }
     .top nav { gap: 1rem; }
-    .run canvas { height: 180px; }
+    .run canvas { height: 210px; }
   }
 </style>
 </head>
@@ -316,7 +316,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
   let W = 0, H = 0, dpr = 1;
   let platforms = [], clouds = [], next = 0, t = 0;
   const hero = { x: 120, y: 0, w: 28, h: 36, vy: 0, ground: false, squash: 0 };
-  const G = 0.55, JUMP = -10.5, SPEED = 2.6;
+  const G = 0.55, JUMP = -9.5, SPEED = 3.2;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -333,10 +333,10 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     return Math.max(120, snap(ctx.measureText(text).width + 56));
   }
 
-  function addPlatform(x) {
+  function addPlatform(x, minW = 0) {
     const label = labels[next % labels.length];
     next++;
-    const w = platformWidth(label);
+    const w = Math.max(platformWidth(label), snap(minW));
     const base = H - 58;
     const y = snap(base - (next % 3) * 16);
     platforms.push({ x, y, w, label });
@@ -345,14 +345,23 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 
   function reset() {
     platforms = []; clouds = []; next = 0;
-    let x = -40;
+    // a primeira plataforma sempre fica embaixo do personagem, com folga dos dois lados
+    let x = addPlatform(hero.x - 60, hero.w + 200) + gap();
     while (x < W + 300) x = addPlatform(x) + gap();
     for (let i = 0; i < 5; i++) clouds.push({ x: Math.random() * W, y: 18 + Math.random() * 60, s: 0.6 + Math.random() * 0.6 });
-    const first = platforms.find(p => p.x <= hero.x && p.x + p.w >= hero.x);
-    hero.y = (first ? first.y : H - 58) - hero.h; hero.vy = 0; hero.ground = true;
+    hero.y = platforms[0].y - hero.h; hero.vy = 0; hero.ground = true; hero.squash = 0;
   }
 
-  function gap() { return snap(44 + Math.random() * 40); }
+  function respawn() {
+    // procura a próxima plataforma com espaço para pousar e faz o personagem cair nela de cima
+    const p = platforms.find(q => q.x + q.w - 40 > hero.x + hero.w);
+    if (!p) { reset(); return; }
+    const shift = Math.max(0, p.x + 12 - hero.x);
+    for (const q of platforms) q.x -= shift;
+    hero.y = -hero.h; hero.vy = 0; hero.ground = false;
+  }
+
+  function gap() { return snap(44 + Math.random() * 28); }
 
   function under() {
     const l = hero.x + 4, r = hero.x + hero.w - 4;
@@ -361,6 +370,19 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 
   function jump() {
     if (hero.ground) { hero.vy = JUMP; hero.ground = false; hero.squash = -1; }
+  }
+
+  // o agente "lê" a próxima plataforma: calcula distância e altura e escolhe a força do pulo
+  function smartJump(cur) {
+    const nx = platforms.find(q => q.x > cur.x);
+    if (!nx) { jump(); return; }
+    const dist = nx.x - (hero.x + hero.w - 4);       // até a borda da próxima plataforma
+    const m = Math.max(1, Math.ceil(dist / SPEED) + 1); // quadros até alcançá-la
+    const n = m + 4;                                  // pousa alguns pixels depois da borda
+    const dy = nx.y - cur.y;                          // negativo quando a próxima é mais alta
+    const vy = (dy - (G / 2) * n * (n + 1)) / n;      // y(n) = vy·n + G·n(n+1)/2
+    hero.vy = Math.max(-12, Math.min(-6, vy));
+    hero.ground = false; hero.squash = -1;
   }
 
   function update() {
@@ -375,7 +397,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
     const p = under();
     if (hero.ground) {
       if (!p) { hero.ground = false; }
-      else if (p.x + p.w - (hero.x + hero.w) < 10) jump();
+      else if (p.x + p.w - (hero.x + hero.w) < 10) smartJump(p);
     }
 
     const prevBottom = hero.y + hero.h;
@@ -389,7 +411,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
         hero.ground = true;
       }
     }
-    if (hero.y > H + 60) reset();
+    if (hero.y > H + 40) respawn();
     hero.squash *= 0.8;
   }
 
